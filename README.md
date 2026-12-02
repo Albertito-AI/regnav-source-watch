@@ -12,6 +12,8 @@ The implementation uses Node.js 24 and its built-in libraries. It makes no netwo
 or model calls, needs no service account or API key, and reads source bytes from
 committed Git objects. The Action writes a job summary and a local JSON report.
 
+[Arrange setup and staff training with Albert](https://alberttansinhon.com/work-with-albert/#source-watch) for one Git repository. We work through a source change and hand the affected claims to their human reviewers.
+
 ## See it in action
 
 ![The actual fictional demo first returns UNCHANGED with no affected claims, then RECHECK_REQUIRED for claim-routine after an amendment to its policy source.](docs/demo/source-watch-flow.svg)
