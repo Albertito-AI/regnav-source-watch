@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add an optional local Python assistant for grouping a projection of existing
+  report entries by changed source. It preserves claims with review edits,
+  unobserved sources and changes to claims alone. The Node.js Action is unchanged.
+  Linux baseline at `01c5aa0f6d23c3cc8d95a92e873278c38d3b1c18` with Node.js
+  24.24.0 passed all 54 tests and the fictional demo. Three separate assistant
+  domain tests passed on CPython 3.12.16.
+
 - Resolve the existing report parent before writing, preventing symlinks or
   Windows junctions from redirecting output into `.git`. Ordinary parent links
   remain supported, with exclusive creation and no overwrite preserved.
