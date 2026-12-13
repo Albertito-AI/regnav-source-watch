@@ -1,0 +1,10 @@
+{
+  "project": "regnav-source-watch",
+  "sources": [
+    "README.md",
+    "docs/manifest.md",
+    "docs/limitations.md",
+    "PRIVACY.md"
+  ],
+  "sample_query": "source changes claims"
+}
