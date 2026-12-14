@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Bound nested requests and large integers in the optional local assistant.
+  Search keeps query-specific counts and re-reads each selected file. The
+  manifest comparison and review declarations are unchanged.
+
 - Add an optional local Python assistant for grouping a projection of existing
   report entries by changed source. It preserves claims with review edits,
   unobserved sources and changes to claims alone. The Node.js Action is unchanged.
