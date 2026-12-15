@@ -245,6 +245,12 @@ licensed under [Apache-2.0](LICENSE). That licence applies to this package only.
 Other RegNav materials, source documents and third-party content retain their
 existing rights. No institutional endorsement or legal certification is claimed.
 
+## ESG disclosure teaching application
+
+Suppose a fictional listed company cites paragraph 3.6 of a sustainability guide. A new edition puts the passage in paragraph 3.5. Keep the old and new evidence records in Git and use the change report to identify the affected claim. Then ask a reviewer to compare the words, issuer scope and applicable reporting years. A different file hash alone cannot resolve whether the duty changed.
+
+For a separate, source-based comparison, examine the [2023 and 2025 Singapore and Thailand disclosure observations](https://github.com/Albertito-AI/sg-th-disclosure-data) and the [research guide to ESG law and governance](https://alberttansinhon.com/asean-esg-law/). Keep public references separate from the fictional demonstration. No live retrieval is required by this Action.
+
 ## Sport governance teaching application
 
 Track a nomination policy or grant condition. A changed source opens a review for the officer who relies on that clause. [Exercise and records](https://github.com/Albertito-AI/sport-governance-and-administration/blob/main/cases/14-maxwell-cycling-nomination.md) · [Albert Tan’s book and teaching companion](https://alberttansinhon.com/sport-governance/).
