@@ -14,6 +14,8 @@ committed Git objects. The Action writes a job summary and a local JSON report.
 
 [Arrange setup and staff training with Albert](https://alberttansinhon.com/work-with-albert/#source-watch) for one Git repository. We work through a source change and hand the affected claims to their human reviewers.
 
+The [Source Watch white paper](wiki/Whitepaper.md) follows a review target that changes from seven days to five and explains why only one of two claims needs another look.
+
 ## See it in action
 
 ![The actual fictional demo first returns UNCHANGED with no affected claims, then RECHECK_REQUIRED for claim-routine after an amendment to its policy source.](docs/demo/source-watch-flow.svg)
