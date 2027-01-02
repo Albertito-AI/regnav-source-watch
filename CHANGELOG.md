@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Read committed sources in bounded batches. Preserve the order of missing
+  and observed records and reject unsupported file modes. Add a comparison
+  with serial Git reads and three offline regression tests. See the
+  [method and limits](docs/batch-reading.md).
+
 - Bound nested requests and large integers in the optional local assistant.
   Search keeps query-specific counts and re-reads each selected file. The
   manifest comparison and review declarations are unchanged.
