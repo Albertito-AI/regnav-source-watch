@@ -36,6 +36,10 @@ npm run demo
 [Inspect the demo script](scripts/demo.mjs) ·
 [Follow the full walkthrough](#try-the-fictional-demonstration)
 
+For a larger check, run `node scripts/benchmark.mjs` from the repository root.
+The [100-source exercise](docs/batch-reading.md) compares all fingerprints with
+a separate Git read for each source. It uses a temporary local repository.
+
 The diagram illustrates the real CLI results. Temporary commit identifiers vary
 by run; the unchanged referral source leaves `claim-specialist` unaffected.
 

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, cpSync, writeFileSync, appendFileSync, readFileSync, rmSync, existsSync, mkdirSync, symlinkSync, realpathSync, renameSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -151,4 +152,59 @@ test('an ordinary parent symlink or junction retains complete reports and exclus
   assert.deepEqual(JSON.parse(readFileSync(paths.reportPath, 'utf8')), result.report);
   assert.equal(readFileSync(paths.summaryPath, 'utf8'), result.markdown);
   assert.throws(() => writeReports(join(alias, 'run'), result), /existing output/);
+});
+
+test('batch reads preserve literal UTF-8 paths, arbitrary bytes, missing records and declaration order', t => {
+  const f = fixture(t);
+  const manifestFile = join(f.repo, '.regnav/manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestFile));
+  const one = Buffer.from([0, 10, 255, 0, 10, 48, 10]);
+  const additions = [
+    ['bytes', 'sources/[a] 文.bin', one],
+    ['absent', 'sources/elsewhere.bin', null],
+    ['duplicate', 'sources/again.bin', one],
+    ['empty', 'sources/zero.bin', Buffer.alloc(0)]
+  ];
+  for (const [id, path, content] of additions) {
+    manifest.sources.push({ id, path });
+    if (content !== null) writeFileSync(join(f.repo, path), content);
+  }
+  writeFileSync(manifestFile, JSON.stringify(manifest));
+  const head = f.commit();
+  writeFileSync(join(f.repo, additions[0][1]), 'Working copy only');
+  const { files } = snapshotFromGit(f.repo, head);
+  assert.deepEqual([...files.keys()], manifest.sources.map(x => x.id));
+  for (const [id, , content] of additions) {
+    assert.deepEqual(files.get(id), content === null
+      ? { status: 'missing', sha256: null }
+      : { status: 'observed', sha256: createHash('sha256').update(content).digest('hex') });
+  }
+});
+
+test('a directory cannot hide behind a listed descendant', t => {
+  const f = fixture(t);
+  const file = join(f.repo, '.regnav/manifest.json');
+  const manifest = JSON.parse(readFileSync(file));
+  manifest.sources.push({ id: 'folder', path: 'sources' });
+  writeFileSync(file, JSON.stringify(manifest));
+  assert.throws(() => snapshotFromGit(f.repo, f.commit()), /regular committed files/);
+});
+
+test('source limits count paths even when all objects have identical bytes', t => {
+  const f = fixture(t);
+  const file = join(f.repo, '.regnav/manifest.json');
+  const manifest = JSON.parse(readFileSync(file));
+  const bytes = Buffer.alloc(1024 * 1024, 97);
+  for (let i = 0; i < 65; i++) {
+    const path = 'sources/s' + i;
+    manifest.sources.push({ id: 's' + i, path });
+    writeFileSync(join(f.repo, path), bytes);
+  }
+  writeFileSync(file, JSON.stringify(manifest));
+  assert.throws(() => snapshotFromGit(f.repo, f.commit()), /aggregate snapshot size/);
+  manifest.sources.splice(20);
+  writeFileSync(file, JSON.stringify(manifest));
+  const { files } = snapshotFromGit(f.repo, f.commit());
+  assert.equal(files.size, 20);
+  assert.equal(files.get('s17').sha256, createHash('sha256').update(bytes).digest('hex'));
 });
